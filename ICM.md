@@ -94,4 +94,71 @@ The status byte of `FF` means this DTC has been detected more than 1 time during
 
 Following these steps, the second DTC (`E5 16`) can be decoded as `U2516` (CAN system communication failure according to SAE)
 
+### ClearDiagnosticInformation (SID 0x14)
+**This service can be executed in any diagnostic mode**
+
+The ICM only supports clearing ALL DTCs at once using this service
+
+```
+0x720 | 14 FF 00 // Clear all DTCs (MASK FF00)
+0x728 | 54 FF 00 // ECU successfully cleared all DTCs
+```
+
+### ReadDataByLocalIdentifier (SID 0x21)
+**This service can ONLY be executed in session 0x87 mode!**
+
+Supported identifiers:
+
+|Local identifier (1 byte hex)|Data|
+|:-:|:-:|
+|0x00|Unknown|
+
+Traces:
+
+```
+0x720 | 21 00 // Request data at local identifier 00
+0x728 | 61 00 60 50 20 00 00 // local Identifier data is [60 50 20 00 00]
+```
+
+**At the time of writing, I am unable to determine what this data means**
+
+**NOTE**: Due to the ICM supporting `WriteDataByLocalIdentifier` service, it is assumed that this identifier can be written to as well, so likely it is some configuration data about what the car has (Tyre size, extra features such as cruise control etc)
+
+### ReadDataByIdentifier (SID 0x22)
+**This service can ONLY be executed in session 0x87 mode!**
+
+Supported local identifiers:
+
+|Identifier (2 byte hex)|Data|
+|:-:|:-:|
+|0x0200|Unknown|
+
+Traces:
+
+```
+0x720 | 22 02 00 // Request data at identifier 0200
+0x728 | 62 02 00 01 // Identifier data is [01]
+```
+
+### DisableNormalMessageTransmission (SID 0x28)
+**This service can ONLY be executed in session 0x87 mode!**
+
+This message is used to tell the ICM to STOP communicating over CAN with other ECUs, this is usually done if there is an ECU on the bus to be flashed (Software upgrade). Other ECUs on the bus will be told to stop communicating with eachother in order to free up bus bandwidth.
+
+```
+0x720 | 68 01 // Request ECU to go silent
+0x728 | 68 // Request OK, ECU now stops talking over CANBUS
+```
+
+### SecurityAccess (SID 0x27)
+**This service can ONLY be executed in session 0x87 mode!**
+
+This service is used to gain access to sensitive memory locations of the ECU, normally allowing services like `WriteDataByLocalIdentifier` to be executed.
+
+The RX8 ICM only supports one level of security access, `0x01`.
+
+```
+0x720 | 27 01 // Request Access level 01
+0x728 | 67 01 46 4E 7F // Request OK, Seed is [46 4E 7F]
+```
 

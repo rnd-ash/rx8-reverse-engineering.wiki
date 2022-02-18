@@ -22,3 +22,10 @@ The ISO-TP data in the examples is provided without any padding or extra data ne
 <TX ADDR> | <DATA> // <COMMENT>
 <RX ADDR> | <DATA> // <COMMENT>
 ```
+
+
+## Mazda diagnostic specification findings
+
+1. Mazda use the WRONG Negative response code on their ECU for invalid service in current session! According to the KWP2000 specification, if a Service is not supported in the current diagnostic session mode, then NRC `ServiceNotSupportedInActiveSession (0x80)` should be returned, instead they use `ConditionsNotCorrect (0x22)` negative response code.
+
+2. They use diagnostic session `0x87` for extended diagnostics (`0x81` is default diagnostic mode)
