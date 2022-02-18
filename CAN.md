@@ -36,4 +36,28 @@ These IDs are used for ISO-TP communication in order to send large diagnostic pa
 |PCM|0x7E0|0x7E8|
 
 
-## DBC for CAN Network
+## Creating a DBC for the RX8s CAN Network
+
+**What is a DBC?**
+
+A DBC file is a standard file format used in the automotive industry to describe a CAN network, it shows the sending ECUs of each CAN frame, as well as each data field within the CAN frame, and the conversion from raw to real values. 
+
+The DBC file specification can be viewed [here](https://docs.fileformat.com/database/dbc/)
+
+---
+
+For this, I first have to figure out how to tear apart CAN Frames and see what bits in each frame have what affect on the vehicle. To do this, I use OpenVehicleDiag's CAN Tracer feature:
+
+![](images/can.png)
+
+In this image, there 2 things of main interest:
+
+* Yellow - This is the CAN Tx entry form, it allows for entering a manual CAN payload to send on the bus, in this image, I am telling OpenVehicleDiag to send this CAN frame every 50ms on the bus.
+
+* Green - This shows the inputted data in binary, allowing for easier visualizaing of where each data field in the CAN Frame lies.
+
+The main CAN reverse engineering process works like this:
+
+1. Unplug the source ECU of the CAN data to be tested
+2. Enter a known CAN frame from the source ECU into OpenVehicleDiag
+3. Begin playing with each byte of the CAN frame, observing in the vehicle or bench if anything in the car changes, for example, seeing the engine RPM needle jump when changing a byte shows that the byte somehow effects engine RPM
