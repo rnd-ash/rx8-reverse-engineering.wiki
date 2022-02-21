@@ -7,19 +7,19 @@ The RX-8 has 1 High speed CAN Network (500kbps), which connects the following EC
 
 # CAN IDs
 
-|CAN ID|CAN DLC|Sender ECU|Description|
-|:-:|:-:|:-:|:-:|
-|0x430|7|ICM|Unknown|
-|0x215|8|PCM|Unknown|
-|0x201|8|PCM|Unknown|
-|0x231|5|PCM|Unknown|
-|0x240|8|PCM|Unknown|
-|0x250|8|PCM|Unknown|
-|0x420|7|PCM|Unknown|
-|0x620|7|PCM|Unknown|
-|0x630|8|PCM|Unknown|
-|0x203|7|PCM|Unknown|
-|0x650|1|PCM|Unknown|
+|CAN ID|CAN DLC|Sender ECU|
+|:-:|:-:|:-:|
+|0x430|7|ICM|
+|0x215|8|PCM|
+|0x201|8|PCM|
+|0x231|5|PCM|
+|0x240|8|PCM|
+|0x250|8|PCM|
+|0x420|7|PCM|
+|0x620|7|PCM|
+|0x630|8|PCM|
+|0x203|7|PCM|
+|0x650|1|PCM|
 
 # Diagnostic CAN IDs
 These CAN IDs are only used for diagnostics, and are not normally
@@ -44,6 +44,9 @@ These IDs are used for ISO-TP communication in order to send large diagnostic pa
 A DBC file is a standard file format used in the automotive industry to describe a CAN network, it shows the sending ECUs of each CAN frame, as well as each data field within the CAN frame, and the conversion from raw to real values. 
 
 The DBC file specification can be viewed [here](https://docs.fileformat.com/database/dbc/)
+
+
+The DBC for the RX-8 as reverse engineered by me can be viewed [here](https://github.com/rnd-ash/rx8-reverse-engineering/blob/main/rx8.dbc), it includes comments for each signal
 
 ---
 
