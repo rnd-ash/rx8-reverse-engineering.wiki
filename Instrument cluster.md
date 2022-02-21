@@ -1,5 +1,12 @@
 # Wiring for bench setup
 
+The ICM has 2 small connectors. One large connector and one small connector. For bench wiring, only the small connector is needed. The pin numbers are shown below overlayed on the real connector
+
+<img src="images/ic_img_real.jpg" alt="Connector pinout" width="400"/>
+
+These pins get hooked up as follows for a bench setup:
+
+![](images/icm_wiring.png)
 
 # Diagnostic features
 
